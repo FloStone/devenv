@@ -35,7 +35,7 @@ services:
       - "9001:9001"   # Web Console
     environment:
       RUSTFS_ROOT_USER: "root"
-      RUSTFS_ROOT_PASSWORD: "root"
+      RUSTFS_ROOT_PASSWORD: "rustfsroot"
     restart: "no"
     volumes:
       - rustfs_data:/data
@@ -125,7 +125,7 @@ services:
       - "6379:6379"
     #volumes:
     #  - valkey_data:/data
-    # We run the server and pass configuration flags inline 
+    # We run the server and pass configuration flags inline
     # This enables data persistence (AOF) and sets the access password
     command: valkey-server --appendonly yes --protected-mode no
     healthcheck:
@@ -185,12 +185,6 @@ services:
           - keycloak.local
           - minio.local
           - mailpit.local
-#    healthcheck:
-#      test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://localhost/ || exit 1"]
-#      interval: 10s     # How often to run the check
-#      timeout: 3s       # Fail if check takes longer than 3s
-#      retries: 3        # Mark as unhealthy after 3 consecutive failures
-#      start_period: 5s  # Grace period during container boot
 
   php85:
     build:
@@ -200,11 +194,15 @@ services:
     volumes:
       - /var/www/html:/var/www/html
     restart: "no"
-#    healthcheck:
-#      test: ["CMD-SHELL", "php-fpm-healthcheck || exit 1"]
-#      interval: 10s
-#      timeout: 5s
-#      retries: 3
+
+  # php86:
+  #   build:
+  #     context: .
+  #     dockerfile: ./php86/Dockerfile
+  #   container_name: php86
+  #   volumes:
+  #     - /var/www/html:/var/www/html
+  #   restart: "no"
 
   php84:
     build:
